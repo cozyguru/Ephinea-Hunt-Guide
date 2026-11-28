@@ -89,6 +89,18 @@ function parseCellLines($, cell) {
 
   if (lines.length === 0) return [];
 
+  // Check if the cell or a child element carries a tooltip rate (e.g. title="1/1050")
+  const tooltipText = [
+    $(cell).attr('title'),
+    $(cell).attr('data-original-title'),
+    $(cell).find('[title]').first().attr('title'),
+    $(cell).find('[data-original-title]').first().attr('data-original-title'),
+  ]
+    .filter(Boolean)
+    .join(' ');
+  const tooltipRateMatch = tooltipText.match(/(\d+\s*\/\s*[\d,.]+)/);
+  const fallbackTooltipRate = tooltipRateMatch ? tooltipRateMatch[1].replace(/\s+/g, '') : null;
+
   const results = [];
   for (let i = 0; i < lines.length; i++) {
     const line = lines[i];
@@ -106,7 +118,7 @@ function parseCellLines($, cell) {
       }
     }
     if (!/^\d+\s*\/\s*[\d,.]+$/.test(line)) {
-      results.push({ item: line, rate: null });
+      results.push({ item: line, rate: fallbackTooltipRate });
     }
   }
 

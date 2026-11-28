@@ -11,10 +11,21 @@ function normalizeName(name) {
     .trim();
 }
 
-function groupSyncedDrops(entries) {
+function groupSyncedDrops(entries, curatedDrops = []) {
   const grouped = new Map();
   for (const m of entries) {
-    const gKey = `${m.difficulty}|${m.enemy}|${m.area}|${m.rate || ''}`;
+    let resolvedRate = m.rate;
+    if (!resolvedRate && curatedDrops.length > 0) {
+      const match = curatedDrops.find(
+        (cd) =>
+          cd.difficulty === m.difficulty &&
+          cd.sectionIds.includes(m.sectionId) &&
+          m.enemy.toLowerCase().includes(cd.enemy.toLowerCase())
+      );
+      if (match?.rate) resolvedRate = match.rate;
+    }
+
+    const gKey = `${m.difficulty}|${m.enemy}|${m.area}|${resolvedRate || ''}`;
     if (!grouped.has(gKey)) {
       grouped.set(gKey, {
         difficulty: m.difficulty,
@@ -22,7 +33,7 @@ function groupSyncedDrops(entries) {
         enemy: m.enemy,
         area: m.area,
         ep: m.episode,
-        rate: m.rate || 'Check Wiki',
+        rate: resolvedRate || 'Rare',
       });
     }
     const group = grouped.get(gKey);
@@ -59,7 +70,10 @@ export function buildHuntCatalog() {
       ...item,
       imageUrl: imageMap[item.item] || null,
       isCurated: true,
-      drops: liveMatches.length > 0 ? groupSyncedDrops(liveMatches) : item.drops || [],
+      drops:
+        liveMatches.length > 0
+          ? groupSyncedDrops(liveMatches, item.drops || [])
+          : item.drops || [],
     };
   });
 
