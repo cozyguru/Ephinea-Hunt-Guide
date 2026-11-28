@@ -44,6 +44,7 @@ export default function App() {
   const [category, setCategory] = useState('All');
   const [playerClass, setPlayerClass] = useState('All');
   const [tier, setTier] = useState('All');
+  const [curatedOnly, setCuratedOnly] = useState(false);
   const [selectedQuest, setSelectedQuest] = useState(POPULAR_QUESTS[0].id);
   const [search, setSearch] = useState('');
   const [modalItem, setModalItem] = useState(null);
@@ -82,6 +83,7 @@ export default function App() {
         if (category !== 'All' && item.category !== category) return false;
         if (playerClass !== 'All' && !(item.classes || []).includes(playerClass)) return false;
         if (tier !== 'All' && item.tier !== tier) return false;
+        if (curatedOnly && !item.isCurated) return false;
 
         if (mode === 'quests') {
           const questInfo = POPULAR_QUESTS.find((pq) => pq.id === selectedQuest);
@@ -108,7 +110,7 @@ export default function App() {
 
         return true;
       });
-  }, [catalog, mode, sectionId, difficulty, episode, category, playerClass, tier, selectedQuest, search]);
+  }, [catalog, mode, sectionId, difficulty, episode, category, playerClass, tier, curatedOnly, selectedQuest, search]);
 
   return (
     <div className="app-shell">
@@ -323,6 +325,19 @@ export default function App() {
               onChange={(e) => setSearch(e.target.value)}
             />
           </div>
+
+          <button
+            className={`id-pill ${curatedOnly ? 'active' : ''}`}
+            style={
+              curatedOnly
+                ? { borderColor: '#fbbf24', background: 'rgba(251, 191, 36, 0.16)', color: '#fde68a' }
+                : undefined
+            }
+            onClick={() => setCuratedOnly((v) => !v)}
+            title="Toggle between curated popular hunts and all synced Ephinea drops"
+          >
+            {curatedOnly ? 'Curated Only' : 'All Drops'}
+          </button>
         </div>
       </section>
 
