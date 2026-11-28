@@ -1,0 +1,9 @@
+import { defineConfig } from 'vite';
+import react from '@vitejs/plugin-react';
+
+export default defineConfig({
+  plugins: [react()],
+  // Relative base ensures assets load properly on GitHub Pages
+  // regardless of repository name (e.g. username.github.io/repo-name/)
+  base: './',
+});

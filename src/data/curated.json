@@ -1,0 +1,315 @@
+[
+  {
+    "item": "Red Ring",
+    "category": "Barrier",
+    "tier": "S",
+    "classes": ["HU", "RA", "FO"],
+    "why": "Best-in-slot shield for almost every class (+20 ATA, +20 all stats). Massive trade value.",
+    "wikiSlug": "Red_Ring",
+    "quests": [
+      { "name": "TTF", "ep": "Ep 1", "note": "Fastest Dark Falz kills (spam full runs or Falz-only)." },
+      { "name": "Lost Chaos Calibur", "ep": "Ep 1", "note": "Alternative Ruins boss route." }
+    ],
+    "drops": [
+      { "difficulty": "Ultimate", "sectionIds": ["Whitill"], "enemy": "Dark Falz", "area": "Ruins", "ep": "Ep 1", "rate": "1/64" }
+    ]
+  },
+  {
+    "item": "Spread Needle",
+    "category": "Weapon",
+    "tier": "S",
+    "classes": ["RA"],
+    "why": "Core Ranger crowd-control rifle-speed shot with Seize special. Essential for RA endgame.",
+    "wikiSlug": "Spread_Needle",
+    "quests": [
+      { "name": "EN4", "ep": "Ep 1", "note": "Spam Ruins 1 first few rooms for Merlan packs, then reset." },
+      { "name": "Ruins of Seal", "ep": "Ep 1", "note": "Good solo Merlan density." }
+    ],
+    "drops": [
+      { "difficulty": "Ultimate", "sectionIds": ["Greenill", "Purplenum", "Yellowboze", "Whitill"], "enemy": "Merlan", "area": "Ruins", "ep": "Ep 1", "rate": "1/900" },
+      { "difficulty": "Ultimate", "sectionIds": ["Redria"], "enemy": "Dark Bringer", "area": "Ruins", "ep": "Ep 1", "rate": "1/900" }
+    ]
+  },
+  {
+    "item": "Frozen Shooter",
+    "category": "Weapon",
+    "tier": "S",
+    "classes": ["RA"],
+    "why": "100% freeze special on a rifle. Mandatory Ranger utility weapon; upgrades to Snow Queen.",
+    "wikiSlug": "Frozen_Shooter",
+    "quests": [
+      { "name": "LHS", "ep": "Ep 1", "note": "Best solo Hildelt farm in Forest." },
+      { "name": "Forest of Sorrow", "ep": "Ep 1", "note": "Classic 4-Hildelt room reset." }
+    ],
+    "drops": [
+      { "difficulty": "Ultimate", "sectionIds": ["Viridia", "Greenill", "Skyly", "Bluefull", "Purplenum", "Pinkal", "Redria", "Oran", "Yellowboze", "Whitill"], "enemy": "Hildetorr", "area": "Forest", "ep": "Ep 1", "rate": "1/2" }
+    ]
+  },
+  {
+    "item": "Heaven Striker",
+    "category": "Weapon",
+    "tier": "S",
+    "classes": ["RA"],
+    "why": "Berserk-tier handgun with Divine Punishment special & huge ATP. Top Ranger single-target/utility gun.",
+    "wikiSlug": "Heaven_Striker",
+    "quests": [
+      { "name": "WoL4", "ep": "Ep 4", "note": "Best Kondrieu/Desert farm in 4P." },
+      { "name": "MA4C", "ep": "Ep 4", "note": "Fastest Crater/Desert spawns for Pyro Goran & Kondrieu." }
+    ],
+    "drops": [
+      { "difficulty": "Ultimate", "sectionIds": ["Redria", "Whitill"], "enemy": "Pyro Goran", "area": "Crater / Desert", "ep": "Ep 4", "rate": "1/2926" },
+      { "difficulty": "Ultimate", "sectionIds": ["Bluefull", "Purplenum", "Oran"], "enemy": "Kondrieu", "area": "Subterranean Desert", "ep": "Ep 4", "rate": "1/4" }
+    ]
+  },
+  {
+    "item": "Lame d'Argent",
+    "category": "Weapon",
+    "tier": "S",
+    "classes": ["HU", "FO"],
+    "why": "Unseals into Excalibur (10,000 kills) — the strongest multi-target Saber in the game.",
+    "wikiSlug": "Lame_d%27Argent",
+    "quests": [
+      { "name": "MA4C", "ep": "Ep 4", "note": "Spam Dorphon rooms in Crater Interior, then reset." },
+      { "name": "Point of Disaster", "ep": "Ep 4", "note": "Good Dorphon Eclair & Crater route." }
+    ],
+    "drops": [
+      { "difficulty": "Ultimate", "sectionIds": ["Skyly", "Bluefull", "Yellowboze"], "enemy": "Dorphon", "area": "Crater", "ep": "Ep 4", "rate": "1/512" },
+      { "difficulty": "Ultimate", "sectionIds": ["Redria", "Whitill"], "enemy": "Dorphon Eclair", "area": "Crater", "ep": "Ep 4", "rate": "1/42" }
+    ]
+  },
+  {
+    "item": "V101",
+    "category": "Unit",
+    "tier": "S",
+    "classes": ["HU", "RA", "FO"],
+    "why": "Best battle unit in the game (+40% attack speed +15 all stats). Universal staple.",
+    "wikiSlug": "V101",
+    "quests": [
+      { "name": "MA4C", "ep": "Ep 4", "note": "High Zu spawn density in Crater/Desert." },
+      { "name": "WoL4", "ep": "Ep 4", "note": "Great Desert clear with multiple Zu waves." }
+    ],
+    "drops": [
+      { "difficulty": "Ultimate", "sectionIds": ["Viridia", "Skyly", "Redria", "Oran", "Whitill"], "enemy": "Zu", "area": "Crater / Desert", "ep": "Ep 4", "rate": "1/1024" },
+      { "difficulty": "Very Hard", "sectionIds": ["Yellowboze"], "enemy": "Pazuzu", "area": "Crater / Desert", "ep": "Ep 4", "rate": "1/16" }
+    ]
+  },
+  {
+    "item": "V502",
+    "category": "Unit",
+    "tier": "S",
+    "classes": ["HU", "RA"],
+    "why": "Boosts Hell/Arrest/Demon/Seize special success rates by +50% (and instant-kill specials x2). Mandatory for Hell/Arrest setups.",
+    "wikiSlug": "V502",
+    "quests": [
+      { "name": "MA4C", "ep": "Ep 4", "note": "Fastest Astark & Goran Detonator spawns." },
+      { "name": "New Mop-Up Operation #4", "ep": "Ep 4", "note": "Solid Astark count in Crater." }
+    ],
+    "drops": [
+      { "difficulty": "Ultimate", "sectionIds": ["Viridia", "Greenill", "Purplenum", "Pinkal", "Oran"], "enemy": "Astark", "area": "Crater", "ep": "Ep 4", "rate": "1/1024" }
+    ]
+  },
+  {
+    "item": "Limiter",
+    "category": "Unit",
+    "tier": "S",
+    "classes": ["HU", "RA", "FO"],
+    "why": "Unseals into Adept (20,000 kills) — +10 all stats, +6 all resists, and 25% TP cost reduction.",
+    "wikiSlug": "Limiter",
+    "quests": [
+      { "name": "MA4C", "ep": "Ep 4", "note": "Great Goran / Astark density in Crater." },
+      { "name": "WoL4", "ep": "Ep 4", "note": "Strong Goran & Girtablulu spawns in Desert." }
+    ],
+    "drops": [
+      { "difficulty": "Ultimate", "sectionIds": ["Pinkal", "Redria", "Yellowboze"], "enemy": "Girtablulu", "area": "Subterranean Desert", "ep": "Ep 4", "rate": "1/256" },
+      { "difficulty": "Very Hard", "sectionIds": ["Viridia", "Skyly", "Bluefull", "Oran"], "enemy": "Astark", "area": "Crater", "ep": "Ep 4", "rate": "1/1024" }
+    ]
+  },
+  {
+    "item": "V801",
+    "category": "Unit",
+    "tier": "S",
+    "classes": ["FO"],
+    "why": "Significantly speeds up Technique casting animations. Essential for every Force.",
+    "wikiSlug": "V801",
+    "quests": [
+      { "name": "MA4C", "ep": "Ep 4", "note": "Farm Crater/Desert Goran & Satellite Lizard waves." }
+    ],
+    "drops": [
+      { "difficulty": "Ultimate", "sectionIds": ["Pinkal", "Bluefull", "Yellowboze"], "enemy": "Goran Detonator", "area": "Subterranean Desert", "ep": "Ep 4", "rate": "1/512" }
+    ]
+  },
+  {
+    "item": "Sealed J-Sword",
+    "category": "Weapon",
+    "tier": "S",
+    "classes": ["HU"],
+    "why": "Unseals into Tsumikiri J-Sword (23,000 kills). Iconic endgame Sword with massive trade value.",
+    "wikiSlug": "Sealed_J-Sword",
+    "quests": [
+      { "name": "PW4", "ep": "Ep 2", "note": "Best Gi Gue spawn count (East Tower). Reset or full clear." }
+    ],
+    "drops": [
+      { "difficulty": "Ultimate", "sectionIds": ["Skyly"], "enemy": "Gi Gue", "area": "Seaside / Tower", "ep": "Ep 2", "rate": "1/12604" }
+    ]
+  },
+  {
+    "item": "Psycho Wand",
+    "category": "Weapon",
+    "tier": "S",
+    "classes": ["FO"],
+    "why": "Halves TP cost & boosts Gi-techs by 30%. Ultimate FOnewearl/FOnewm nuking rod.",
+    "wikiSlug": "Psycho_Wand",
+    "quests": [
+      { "name": "PW4", "ep": "Ep 2", "note": "Purplenum Delbiter / Tower runs." },
+      { "name": "EN4", "ep": "Ep 1", "note": "Oran/Purplenum Ruins runs for Mil Lily / Gran Sorcerer." }
+    ],
+    "drops": [
+      { "difficulty": "Ultimate", "sectionIds": ["Purplenum"], "enemy": "Mil Lily", "area": "Temple / Caves", "ep": "Ep 1", "rate": "1/205" },
+      { "difficulty": "Ultimate", "sectionIds": ["Oran"], "enemy": "Gibbles", "area": "Jungle / Tower", "ep": "Ep 2", "rate": "1/12604" }
+    ]
+  },
+  {
+    "item": "Heaven Punisher",
+    "category": "Weapon",
+    "tier": "S",
+    "classes": ["RA"],
+    "why": "Ultra-rare Handgun with Divine Punishment special. Huge collector & trade value.",
+    "wikiSlug": "Heaven_Punisher",
+    "quests": [
+      { "name": "PW4", "ep": "Ep 2", "note": "Bluefull Torr / Tower runs." },
+      { "name": "LHS", "ep": "Ep 1", "note": "Bluefull Hildetorr hunt in Forest." }
+    ],
+    "drops": [
+      { "difficulty": "Ultimate", "sectionIds": ["Bluefull"], "enemy": "Hildetorr", "area": "Forest", "ep": "Ep 1", "rate": "1/205" },
+      { "difficulty": "Ultimate", "sectionIds": ["Purplenum", "Pinkal"], "enemy": "Mericarol", "area": "Jungle / Tower", "ep": "Ep 2", "rate": "1/12604" }
+    ]
+  },
+  {
+    "item": "Smartlink",
+    "category": "Unit",
+    "tier": "A",
+    "classes": ["HU", "FO"],
+    "why": "Removes the 1/3 range-accuracy penalty for Hunters and Forces using guns (e.g. Demon's/Hell Raygun).",
+    "wikiSlug": "Smartlink",
+    "quests": [
+      { "name": "MA4C", "ep": "Ep 4", "note": "Fastest Boota/Sand Rappy spawns in Crater." }
+    ],
+    "drops": [
+      { "difficulty": "Very Hard", "sectionIds": ["Viridia", "Greenill", "Skyly", "Bluefull", "Purplenum"], "enemy": "Sand Rappy", "area": "Crater", "ep": "Ep 4", "rate": "1/512" },
+      { "difficulty": "Ultimate", "sectionIds": ["Oran", "Yellowboze", "Whitill"], "enemy": "Ba Boota", "area": "Crater", "ep": "Ep 4", "rate": "1/1024" }
+    ]
+  },
+  {
+    "item": "Thirteen",
+    "category": "Frame",
+    "tier": "A",
+    "classes": ["HU", "RA", "FO"],
+    "why": "Boosts Diska of Braveman by +50% ATP/ATA and grants solid DFP/resistances. Great mid-to-endgame armor.",
+    "wikiSlug": "Thirteen",
+    "quests": [
+      { "name": "MA4C", "ep": "Ep 4", "note": "High Sand Rappy & Dorphon density." }
+    ],
+    "drops": [
+      { "difficulty": "Ultimate", "sectionIds": ["Viridia", "Skyly", "Oran"], "enemy": "Dorphon", "area": "Crater", "ep": "Ep 4", "rate": "1/512" }
+    ]
+  },
+  {
+    "item": "Yasminkov 9000M",
+    "category": "Weapon",
+    "tier": "A",
+    "classes": ["RA"],
+    "why": "Rifle-range mechguns. Amazing for RAmarl/RAmar/RAcast with Hit%.",
+    "wikiSlug": "Yasminkov_9000M",
+    "quests": [
+      { "name": "SU1", "ep": "Ep 2", "note": "Fast Crimson Assassin rooms in VR Temple." }
+    ],
+    "drops": [
+      { "difficulty": "Ultimate", "sectionIds": ["Purplenum"], "enemy": "Crimson Assassin", "area": "VR Temple", "ep": "Ep 2", "rate": "1/900" }
+    ]
+  },
+  {
+    "item": "Kasami Bracer",
+    "category": "Barrier",
+    "tier": "A",
+    "classes": ["HU"],
+    "why": "High EVP & +35 ATP Hunter shield. Great stepping stone before Red Ring.",
+    "wikiSlug": "Kasami_Bracer",
+    "quests": [
+      { "name": "LSB", "ep": "Ep 1", "note": "Dense Sinow Blue/Red waves in Mines." }
+    ],
+    "drops": [
+      { "difficulty": "Ultimate", "sectionIds": ["Viridia", "Bluefull", "Oran", "Whitill"], "enemy": "Sinow Blue", "area": "Mines", "ep": "Ep 1", "rate": "1/1050" },
+      { "difficulty": "Ultimate", "sectionIds": ["Redria"], "enemy": "Sinow Red", "area": "Mines", "ep": "Ep 1", "rate": "1/900" }
+    ]
+  },
+  {
+    "item": "Daylight Scar",
+    "category": "Weapon",
+    "tier": "A",
+    "classes": ["HU"],
+    "why": "Strongest Berserk-capable Daggers for Hunters. Huge DPS with Hit%.",
+    "wikiSlug": "Daylight_Scar",
+    "quests": [
+      { "name": "MA4C", "ep": "Ep 4", "note": "Crater/Desert Goran & Zu waves." }
+    ],
+    "drops": [
+      { "difficulty": "Ultimate", "sectionIds": ["Greenill", "Bluefull", "Pinkal", "Oran", "Whitill"], "enemy": "Goran", "area": "Crater / Desert", "ep": "Ep 4", "rate": "1/2926" }
+    ]
+  },
+  {
+    "item": "Glide Divine",
+    "category": "Weapon",
+    "tier": "A",
+    "classes": ["FO"],
+    "why": "Doubles Jellen/Zalure range & boosts elemental resists. Mandatory Force support rod.",
+    "wikiSlug": "Glide_Divine",
+    "quests": [
+      { "name": "WoL4", "ep": "Ep 4", "note": "Shambertin / Desert spawns." }
+    ],
+    "drops": [
+      { "difficulty": "Ultimate", "sectionIds": ["Viridia", "Greenill", "Skyly", "Bluefull", "Pinkal", "Redria", "Oran", "Yellowboze", "Whitill"], "enemy": "Shambertin", "area": "Subterranean Desert", "ep": "Ep 4", "rate": "1/64" }
+    ]
+  },
+  {
+    "item": "Cannon Rouge",
+    "category": "Weapon",
+    "tier": "A",
+    "classes": ["RA"],
+    "why": "Massive ATP Launcher for Rangers — great for high-DFP Ep4 enemies & bosses.",
+    "wikiSlug": "Cannon_Rouge",
+    "quests": [
+      { "name": "WoL4", "ep": "Ep 4", "note": "Farm Desert Kondrieu/Girtablulu waves." }
+    ],
+    "drops": [
+      { "difficulty": "Ultimate", "sectionIds": ["Viridia", "Skyly", "Purplenum", "Whitill"], "enemy": "Shambertin", "area": "Subterranean Desert", "ep": "Ep 4", "rate": "1/64" }
+    ]
+  },
+  {
+    "item": "Heavenly/Battle",
+    "category": "Unit",
+    "tier": "Budget",
+    "classes": ["HU", "RA", "FO"],
+    "why": "40% attack speed boost (same speed as V101, minus the stats). Essential budget unit.",
+    "wikiSlug": "Heavenly/Battle",
+    "quests": [
+      { "name": "WoL4", "ep": "Ep 4", "note": "High Boota/Zele Boota density in Desert." }
+    ],
+    "drops": [
+      { "difficulty": "Ultimate", "sectionIds": ["Redria", "Whitill", "Yellowboze"], "enemy": "Zele Boota", "area": "Subterranean Desert", "ep": "Ep 4", "rate": "1/512" }
+    ]
+  },
+  {
+    "item": "God/Battle",
+    "category": "Unit",
+    "tier": "Budget",
+    "classes": ["HU", "RA", "FO"],
+    "why": "30% attack speed boost. Easy starter speed unit before Heavenly/Battle or V101.",
+    "wikiSlug": "God/Battle",
+    "quests": [
+      { "name": "LHS", "ep": "Ep 1", "note": "Fastest Forest clear for Redria Hildelts." }
+    ],
+    "drops": [
+      { "difficulty": "Ultimate", "sectionIds": ["Redria"], "enemy": "Hildelt", "area": "Forest", "ep": "Ep 1", "rate": "1/394" }
+    ]
+  }
+]
