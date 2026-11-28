@@ -6,9 +6,11 @@ import {
   List,
   Map,
   Search,
-  Shield,
+  Sparkles,
   X,
 } from 'lucide-react';
+import ItemIcon from './components/ItemIcon.jsx';
+import SectionIdCrest from './components/SectionIdCrest.jsx';
 import {
   CATEGORIES,
   CLASSES,
@@ -37,7 +39,7 @@ export default function App() {
   const syncMeta = useMemo(() => getSyncMetadata(), []);
 
   const [mode, setMode] = useState('guide'); // 'guide' | 'quests' | 'lookup'
-  const [viewType, setViewType] = useState(initialPrefs.viewType || 'cards'); // 'cards' | 'table'
+  const [viewType, setViewType] = useState(initialPrefs.viewType || 'cards');
   const [sectionId, setSectionId] = useState(initialPrefs.sectionId || 'Whitill');
   const [difficulty, setDifficulty] = useState(initialPrefs.difficulty || 'Ultimate');
   const [episode, setEpisode] = useState('All');
@@ -110,7 +112,19 @@ export default function App() {
 
         return true;
       });
-  }, [catalog, mode, sectionId, difficulty, episode, category, playerClass, tier, curatedOnly, selectedQuest, search]);
+  }, [
+    catalog,
+    mode,
+    sectionId,
+    difficulty,
+    episode,
+    category,
+    playerClass,
+    tier,
+    curatedOnly,
+    selectedQuest,
+    search,
+  ]);
 
   return (
     <div className="app-shell">
@@ -123,17 +137,21 @@ export default function App() {
                 ? {
                     borderColor: activeIdObj.color,
                     background: `${activeIdObj.color}20`,
-                    boxShadow: `0 0 20px ${activeIdObj.color}33`,
+                    boxShadow: `0 0 22px ${activeIdObj.color}33`,
                   }
                 : undefined
             }
           >
-            <Shield size={22} color={activeIdObj ? activeIdObj.color : '#00d4ff'} />
+            {activeIdObj ? (
+              <SectionIdCrest id={activeIdObj.id} color={activeIdObj.color} size={26} />
+            ) : (
+              <Sparkles size={24} color="#22d3ee" />
+            )}
           </div>
           <div>
-            <h1>Ephinea Hunt Terminal</h1>
+            <h1>Ephinea Hunt Guide</h1>
             <p>
-              Pioneer 2 Curated Drop Guide ·{' '}
+              Ragol Drop Terminal ·{' '}
               {activeIdObj ? (
                 <strong style={{ color: activeIdObj.color }}>{activeIdObj.id}</strong>
               ) : (
@@ -143,13 +161,11 @@ export default function App() {
             </p>
           </div>
         </div>
-        <div className="header-right">
-          <div className="sync-badge" title="Status of Ephinea drop-chart sync">
-            <span className={`sync-dot ${syncMeta.lastSynced ? '' : 'pending'}`} />
-            {syncMeta.lastSynced
-              ? `Synced ${new Date(syncMeta.lastSynced).toLocaleDateString()} (${syncMeta.totalEntries.toLocaleString()} drops)`
-              : 'Curated Database Ready'}
-          </div>
+        <div className="sync-badge" title="Status of Ephinea drop-chart sync">
+          <span className={`sync-dot ${syncMeta.lastSynced ? '' : 'pending'}`} />
+          {syncMeta.lastSynced
+            ? `Synced ${new Date(syncMeta.lastSynced).toLocaleDateString()} (${syncMeta.totalEntries.toLocaleString()} drops)`
+            : 'Curated Database Ready'}
         </div>
       </header>
 
@@ -213,7 +229,7 @@ export default function App() {
         {mode !== 'lookup' && (
           <div className="filter-section">
             <div className="filter-label">
-              Section ID {activeIdObj ? `// ${activeIdObj.focus}` : '// Showing all 10 IDs'}
+              Section ID {activeIdObj ? `— ${activeIdObj.focus}` : '— Showing all 10 IDs'}
             </div>
             <div className="id-grid">
               <button
@@ -230,17 +246,14 @@ export default function App() {
                     sectionId === sid.id
                       ? {
                           borderColor: sid.color,
-                          background: `${sid.color}24`,
-                          boxShadow: `0 0 14px ${sid.color}33`,
+                          background: `${sid.color}28`,
+                          boxShadow: `0 0 14px ${sid.color}38`,
                         }
                       : undefined
                   }
                   onClick={() => setSectionId(sid.id)}
                 >
-                  <span
-                    className="id-dot"
-                    style={{ backgroundColor: sid.color, boxShadow: `0 0 6px ${sid.color}` }}
-                  />
+                  <SectionIdCrest id={sid.id} color={sid.color} size={15} />
                   {sid.id}
                 </button>
               ))}
@@ -330,7 +343,7 @@ export default function App() {
             className={`id-pill ${curatedOnly ? 'active' : ''}`}
             style={
               curatedOnly
-                ? { borderColor: '#fbbf24', background: 'rgba(251, 191, 36, 0.16)', color: '#fde68a' }
+                ? { borderColor: '#fbbf24', background: 'rgba(251, 191, 36, 0.2)', color: '#fde68a' }
                 : undefined
             }
             onClick={() => setCuratedOnly((v) => !v)}
@@ -343,8 +356,8 @@ export default function App() {
 
       <div className="results-meta">
         <span>
-          Showing <strong>{filteredItems.length}</strong> curated{' '}
-          {filteredItems.length === 1 ? 'hunt' : 'hunts'}
+          Showing <strong>{filteredItems.length}</strong>{' '}
+          {filteredItems.length === 1 ? 'item' : 'items'}
           {mode !== 'lookup'
             ? ` for ${sectionId} on ${difficulty}`
             : ' across all IDs & difficulties'}
@@ -354,16 +367,20 @@ export default function App() {
 
       {filteredItems.length === 0 ? (
         <div className="empty-state">
-          <p>No curated hunts match your current filters.</p>
-          <p>Try switching Difficulty to Ultimate, selecting All IDs, or clearing your search.</p>
+          <p>No items match your current filters.</p>
+          <p>Try switching Difficulty to Ultimate or Hard, selecting All IDs, or clearing your search.</p>
         </div>
       ) : viewType === 'cards' ? (
         <main className="cards-grid">
           {filteredItems.map((item) => (
-            <article key={item.item} className={`hunt-card tier-card-${item.tier}`}>
+            <article key={item.item} className="hunt-card">
               <div className="card-top">
                 <div className="card-title-wrap">
-                  <span className="red-box-dot" title="Rare Drop" />
+                  <ItemIcon
+                    item={item.item}
+                    category={item.category}
+                    imageUrl={item.imageUrl}
+                  />
                   <button className="card-title-btn" onClick={() => setModalItem(item)}>
                     {item.item}
                   </button>
@@ -371,11 +388,6 @@ export default function App() {
                 <div className="badges">
                   <span className={`badge tier-${item.tier}`}>Tier {item.tier}</span>
                   <span className="badge">{item.category}</span>
-                  {(item.classes || []).map((c) => (
-                    <span key={c} className="badge">
-                      {c}
-                    </span>
-                  ))}
                 </div>
               </div>
 
@@ -452,10 +464,17 @@ export default function App() {
               {filteredItems.map((item) => (
                 <tr key={item.item}>
                   <td>
-                    <button className="card-title-btn" onClick={() => setModalItem(item)}>
-                      {item.item}
-                    </button>
-                    <div style={{ fontSize: '0.76rem', color: '#94a3b8', marginTop: '0.25rem' }}>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '0.55rem' }}>
+                      <ItemIcon
+                        item={item.item}
+                        category={item.category}
+                        imageUrl={item.imageUrl}
+                      />
+                      <button className="card-title-btn" onClick={() => setModalItem(item)}>
+                        {item.item}
+                      </button>
+                    </div>
+                    <div style={{ fontSize: '0.76rem', color: '#93c5fd', marginTop: '0.28rem' }}>
                       {item.why}
                     </div>
                   </td>
@@ -504,11 +523,18 @@ export default function App() {
         <div className="modal-backdrop" onClick={() => setModalItem(null)}>
           <div className="modal-card" onClick={(e) => e.stopPropagation()}>
             <div className="modal-header">
-              <div>
-                <h2 style={{ margin: 0 }}>{modalItem.item}</h2>
-                <span style={{ fontSize: '0.84rem', color: '#94a3b8' }}>
-                  All Section IDs &amp; Difficulties
-                </span>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
+                <ItemIcon
+                  item={modalItem.item}
+                  category={modalItem.category}
+                  imageUrl={modalItem.imageUrl}
+                />
+                <div>
+                  <h2 style={{ margin: 0 }}>{modalItem.item}</h2>
+                  <span style={{ fontSize: '0.84rem', color: '#93c5fd' }}>
+                    All Section IDs &amp; Difficulties
+                  </span>
+                </div>
               </div>
               <button className="close-btn" onClick={() => setModalItem(null)} aria-label="Close">
                 <X size={16} />

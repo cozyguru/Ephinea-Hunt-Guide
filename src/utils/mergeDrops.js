@@ -1,5 +1,6 @@
 import curatedItems from '../data/curated.json';
 import syncedDrops from '../data/drops.json';
+import itemImages from '../data/item-images.json';
 
 function normalizeName(name) {
   return (name || '')
@@ -34,11 +35,11 @@ function groupSyncedDrops(entries) {
 
 /**
  * Merges curated item metadata (tiers, best quests, class tags, why hunt)
- * with synced Ephinea drop-chart entries. Also exposes uncurated synced items
- * when drops.json is populated so no Ephinea drop is hidden.
+ * with synced Ephinea drop-chart entries and cached Wiki item images.
  */
 export function buildHuntCatalog() {
   const syncedEntries = Array.isArray(syncedDrops?.entries) ? syncedDrops.entries : [];
+  const imageMap = itemImages?.items || {};
 
   const syncedByItem = new Map();
   for (const entry of syncedEntries) {
@@ -56,12 +57,12 @@ export function buildHuntCatalog() {
 
     return {
       ...item,
+      imageUrl: imageMap[item.item] || null,
       isCurated: true,
       drops: liveMatches.length > 0 ? groupSyncedDrops(liveMatches) : item.drops || [],
     };
   });
 
-  // Include all additional items from synced Ephinea drop tables
   const uncuratedItems = [];
   for (const [key, entries] of syncedByItem.entries()) {
     if (curatedKeys.has(key)) continue;
@@ -73,6 +74,7 @@ export function buildHuntCatalog() {
       classes: ['HU', 'RA', 'FO'],
       why: 'Synced from Ephinea drop charts.',
       wikiSlug: encodeURIComponent(displayName.replace(/\s+/g, '_')),
+      imageUrl: imageMap[displayName] || null,
       quests: [],
       isCurated: false,
       drops: groupSyncedDrops(entries),
@@ -86,5 +88,6 @@ export function getSyncMetadata() {
   return {
     lastSynced: syncedDrops?.lastSynced || null,
     totalEntries: syncedDrops?.totalEntries || 0,
+    countsByDifficulty: syncedDrops?.countsByDifficulty || null,
   };
 }

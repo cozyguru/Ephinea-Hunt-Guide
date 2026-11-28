@@ -79,7 +79,6 @@ function detectEpisode(text) {
 }
 
 function parseCellLines($, cell) {
-  // Replace <br> with newlines so multi-line cells stay separated
   const clone = $(cell).clone();
   clone.find('br').replaceWith('\n');
   const raw = clone.text();
@@ -93,7 +92,6 @@ function parseCellLines($, cell) {
   const results = [];
   for (let i = 0; i < lines.length; i++) {
     const line = lines[i];
-    // Case 1: "Item Name 1/1050" or "Item Name (1/1050)" on one line
     const rateMatch = line.match(/\(?\s*(\d+\s*\/\s*[\d,.]+)\s*\)?$/);
     if (rateMatch) {
       const rate = rateMatch[1].replace(/\s+/g, '');
@@ -102,13 +100,11 @@ function parseCellLines($, cell) {
         results.push({ item, rate });
         continue;
       }
-      // Case 2: Rate was on its own line after Item Name
       if (results.length > 0 && !results[results.length - 1].rate) {
         results[results.length - 1].rate = rate;
         continue;
       }
     }
-    // Case 3: Item name without rate on this line (rate might be on next line)
     if (!/^\d+\s*\/\s*[\d,.]+$/.test(line)) {
       results.push({ item: line, rate: null });
     }
@@ -129,7 +125,6 @@ function parseDropTable($, table, difficulty, fallbackContext) {
       const cells = $(tr).children('th, td');
       if (cells.length === 0) return;
 
-      // Detect header row containing Section IDs (via text or <img> alt/title/src)
       const detectedIds = cells
         .map((__, el) => detectSectionIdFromCell($, el))
         .get();
@@ -141,7 +136,6 @@ function parseDropTable($, table, difficulty, fallbackContext) {
         return;
       }
 
-      // Single-cell section/area banner row
       if (cells.length === 1 || (cells.attr('colspan') && Number(cells.attr('colspan')) >= 5)) {
         const banner = cleanText($(cells[0]).text());
         if (banner) {
@@ -186,24 +180,12 @@ async function fetchDifficulty(diff) {
   const url = `https://ephinea.pioneer2.net/drop-charts/${diff.slug}/`;
   console.log(`Fetching ${diff.key} from ${url}...`);
 
-  let res;
-  for (let attempt = 1; attempt <= 2; attempt++) {
-    res = await fetch(url, {
-      headers: {
-        'User-Agent':
-          'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36',
-        Accept: 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
-        'Accept-Language': 'en-US,en;q=0.9',
-        Referer: 'https://ephinea.pioneer2.net/',
-      },
-    });
-    if (res.ok) break;
-    if (res.status === 403 || res.status === 429) {
-      await sleep(2000 * attempt);
-    } else {
-      break;
-    }
-  }
+  const res = await fetch(url, {
+    headers: {
+      'User-Agent': 'EphineaHuntGuideBot/1.0 (+https://github.com/cozyguru/ephinea-hunt-guide)',
+      Accept: 'text/html',
+    },
+  });
 
   if (!res.ok) {
     throw new Error(`HTTP ${res.status} fetching ${url}`);
@@ -236,38 +218,54 @@ async function main() {
     // No existing file yet
   }
 
-  const collected = [];
-  let hadError = false;
+  // Group existing entries by difficulty so partial failures never wipe other difficulties
+  const byDifficulty = new Map();
+  for (const diff of DIFFICULTIES) {
+    byDifficulty.set(
+      diff.key,
+      (existing.entries || []).filter((e) => e.difficulty === diff.key)
+    );
+  }
+
+  let updatedCount = 0;
 
   for (const diff of DIFFICULTIES) {
     try {
       const entries = await fetchDifficulty(diff);
-      collected.push(...entries);
+      if (entries.length > 0) {
+        byDifficulty.set(diff.key, entries);
+        updatedCount++;
+      } else {
+        console.warn(`  0 entries parsed for ${diff.key}; keeping existing ${byDifficulty.get(diff.key).length} entries.`);
+      }
     } catch (err) {
-      hadError = true;
-      console.error(`Failed to sync ${diff.key}: ${err.message}`);
+      console.error(`  Failed to sync ${diff.key}: ${err.message} (keeping existing ${byDifficulty.get(diff.key).length} entries)`);
     }
-    await sleep(1200);
+    await sleep(2500);
   }
 
-  if (collected.length === 0) {
-    console.warn('No entries collected; preserving existing drops.json.');
-    if (hadError && existing.entries.length === 0) {
-      process.exitCode = 1;
-    }
+  const merged = DIFFICULTIES.flatMap((d) => byDifficulty.get(d.key) || []);
+
+  if (merged.length === 0) {
+    console.warn('No entries available; leaving drops.json untouched.');
     return;
   }
 
+  const countsByDiff = Object.fromEntries(
+    DIFFICULTIES.map((d) => [d.key, (byDifficulty.get(d.key) || []).length])
+  );
+
   const output = {
-    lastSynced: new Date().toISOString(),
+    lastSynced: updatedCount > 0 ? new Date().toISOString() : existing.lastSynced,
     source: 'https://ephinea.pioneer2.net/drop-charts/',
-    totalEntries: collected.length,
-    entries: collected,
+    totalEntries: merged.length,
+    countsByDifficulty: countsByDiff,
+    entries: merged,
   };
 
   await fs.mkdir(path.dirname(OUTPUT_PATH), { recursive: true });
   await fs.writeFile(OUTPUT_PATH, JSON.stringify(output, null, 2) + '\n', 'utf8');
-  console.log(`Saved ${collected.length} drop entries to ${OUTPUT_PATH}`);
+  console.log(`Saved ${merged.length} drop entries to ${OUTPUT_PATH}`, countsByDiff);
 }
 
 main();
