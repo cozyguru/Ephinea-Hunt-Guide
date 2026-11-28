@@ -1,5 +1,14 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Compass, ExternalLink, Map, Search, Sparkles, X } from 'lucide-react';
+import {
+  Compass,
+  ExternalLink,
+  LayoutGrid,
+  List,
+  Map,
+  Search,
+  Shield,
+  X,
+} from 'lucide-react';
 import {
   CATEGORIES,
   CLASSES,
@@ -28,6 +37,7 @@ export default function App() {
   const syncMeta = useMemo(() => getSyncMetadata(), []);
 
   const [mode, setMode] = useState('guide'); // 'guide' | 'quests' | 'lookup'
+  const [viewType, setViewType] = useState(initialPrefs.viewType || 'cards'); // 'cards' | 'table'
   const [sectionId, setSectionId] = useState(initialPrefs.sectionId || 'Whitill');
   const [difficulty, setDifficulty] = useState(initialPrefs.difficulty || 'Ultimate');
   const [episode, setEpisode] = useState('All');
@@ -40,11 +50,14 @@ export default function App() {
 
   useEffect(() => {
     try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify({ sectionId, difficulty }));
+      localStorage.setItem(
+        STORAGE_KEY,
+        JSON.stringify({ sectionId, difficulty, viewType })
+      );
     } catch {
       // Ignore storage quota errors
     }
-  }, [sectionId, difficulty]);
+  }, [sectionId, difficulty, viewType]);
 
   const activeIdObj = SECTION_IDS.find((s) => s.id === sectionId);
 
@@ -99,42 +112,82 @@ export default function App() {
 
   return (
     <div className="app-shell">
-      <header className="header">
+      <header className="hud-header">
         <div className="brand">
-          <h1>
-            <Sparkles size={22} color="#38bdf8" />
-            Ephinea PSO:BB Hunt Guide
-          </h1>
-          <p>Curated popular drops, Section ID comparison, and best farming quests.</p>
+          <div
+            className="crest-box"
+            style={
+              activeIdObj
+                ? {
+                    borderColor: activeIdObj.color,
+                    background: `${activeIdObj.color}20`,
+                    boxShadow: `0 0 20px ${activeIdObj.color}33`,
+                  }
+                : undefined
+            }
+          >
+            <Shield size={22} color={activeIdObj ? activeIdObj.color : '#00d4ff'} />
+          </div>
+          <div>
+            <h1>Ephinea Hunt Terminal</h1>
+            <p>
+              Pioneer 2 Curated Drop Guide ·{' '}
+              {activeIdObj ? (
+                <strong style={{ color: activeIdObj.color }}>{activeIdObj.id}</strong>
+              ) : (
+                'All Section IDs'
+              )}{' '}
+              · {difficulty}
+            </p>
+          </div>
         </div>
-        <div className="sync-badge" title="Status of Ephinea drop-chart sync">
-          <span className={`sync-dot ${syncMeta.lastSynced ? '' : 'pending'}`} />
-          {syncMeta.lastSynced
-            ? `Synced ${new Date(syncMeta.lastSynced).toLocaleDateString()} (${syncMeta.totalEntries.toLocaleString()} drops)`
-            : 'Using built-in curated rates (run Sync action for full wiki tables)'}
+        <div className="header-right">
+          <div className="sync-badge" title="Status of Ephinea drop-chart sync">
+            <span className={`sync-dot ${syncMeta.lastSynced ? '' : 'pending'}`} />
+            {syncMeta.lastSynced
+              ? `Synced ${new Date(syncMeta.lastSynced).toLocaleDateString()} (${syncMeta.totalEntries.toLocaleString()} drops)`
+              : 'Curated Database Ready'}
+          </div>
         </div>
       </header>
 
-      <nav className="mode-tabs" aria-label="View mode">
-        <button
-          className={`mode-tab ${mode === 'guide' ? 'active' : ''}`}
-          onClick={() => setMode('guide')}
-        >
-          <Compass size={16} /> Hunt Guide (By ID & Difficulty)
-        </button>
-        <button
-          className={`mode-tab ${mode === 'quests' ? 'active' : ''}`}
-          onClick={() => setMode('quests')}
-        >
-          <Map size={16} /> Farm by Quest
-        </button>
-        <button
-          className={`mode-tab ${mode === 'lookup' ? 'active' : ''}`}
-          onClick={() => setMode('lookup')}
-        >
-          <Search size={16} /> All-ID Item Lookup
-        </button>
-      </nav>
+      <div className="nav-bar">
+        <nav className="mode-tabs" aria-label="View mode">
+          <button
+            className={`mode-tab ${mode === 'guide' ? 'active' : ''}`}
+            onClick={() => setMode('guide')}
+          >
+            <Compass size={16} /> Hunt Guide
+          </button>
+          <button
+            className={`mode-tab ${mode === 'quests' ? 'active' : ''}`}
+            onClick={() => setMode('quests')}
+          >
+            <Map size={16} /> Farm by Quest
+          </button>
+          <button
+            className={`mode-tab ${mode === 'lookup' ? 'active' : ''}`}
+            onClick={() => setMode('lookup')}
+          >
+            <Search size={16} /> All-ID Lookup
+          </button>
+        </nav>
+
+        <div className="view-toggle" aria-label="Layout view">
+          <button
+            className={`view-btn ${viewType === 'cards' ? 'active' : ''}`}
+            onClick={() => setViewType('cards')}
+          >
+            <LayoutGrid size={14} /> Cards
+          </button>
+          <button
+            className={`view-btn ${viewType === 'table' ? 'active' : ''}`}
+            onClick={() => setViewType('table')}
+          >
+            <List size={14} /> Table
+          </button>
+        </div>
+      </div>
 
       {mode === 'quests' && (
         <section className="quest-grid" aria-label="Popular farming quests">
@@ -145,7 +198,8 @@ export default function App() {
               onClick={() => setSelectedQuest(q.id)}
             >
               <h3>
-                {q.name} <span className="badge">{q.ep}</span>
+                <span>{q.name}</span>
+                <span className="badge">{q.ep}</span>
               </h3>
               <p>{q.summary}</p>
             </button>
@@ -157,7 +211,7 @@ export default function App() {
         {mode !== 'lookup' && (
           <div className="filter-section">
             <div className="filter-label">
-              Section ID {activeIdObj ? `— ${activeIdObj.focus}` : '— Showing all 10 IDs'}
+              Section ID {activeIdObj ? `// ${activeIdObj.focus}` : '// Showing all 10 IDs'}
             </div>
             <div className="id-grid">
               <button
@@ -172,12 +226,19 @@ export default function App() {
                   className={`id-pill ${sectionId === sid.id ? 'active' : ''}`}
                   style={
                     sectionId === sid.id
-                      ? { borderColor: sid.color, background: `${sid.color}22` }
+                      ? {
+                          borderColor: sid.color,
+                          background: `${sid.color}24`,
+                          boxShadow: `0 0 14px ${sid.color}33`,
+                        }
                       : undefined
                   }
                   onClick={() => setSectionId(sid.id)}
                 >
-                  <span className="id-dot" style={{ backgroundColor: sid.color }} />
+                  <span
+                    className="id-dot"
+                    style={{ backgroundColor: sid.color, boxShadow: `0 0 6px ${sid.color}` }}
+                  />
                   {sid.id}
                 </button>
               ))}
@@ -191,7 +252,7 @@ export default function App() {
               {DIFFICULTIES.map((diff) => (
                 <button
                   key={diff}
-                  className={`seg-btn ${difficulty === diff ? 'active' : ''}`}
+                  className={`seg-btn diff-${diff} ${difficulty === diff ? 'active' : ''}`}
                   onClick={() => setDifficulty(diff)}
                 >
                   {diff}
@@ -269,9 +330,11 @@ export default function App() {
         <span>
           Showing <strong>{filteredItems.length}</strong> curated{' '}
           {filteredItems.length === 1 ? 'hunt' : 'hunts'}
-          {mode !== 'lookup' ? ` for ${sectionId} on ${difficulty}` : ' across all IDs & difficulties'}
+          {mode !== 'lookup'
+            ? ` for ${sectionId} on ${difficulty}`
+            : ' across all IDs & difficulties'}
         </span>
-        <span>Tip: Click any item name to compare all Section IDs</span>
+        <span>Click any item name to compare all 10 Section IDs</span>
       </div>
 
       {filteredItems.length === 0 ? (
@@ -279,14 +342,17 @@ export default function App() {
           <p>No curated hunts match your current filters.</p>
           <p>Try switching Difficulty to Ultimate, selecting All IDs, or clearing your search.</p>
         </div>
-      ) : (
+      ) : viewType === 'cards' ? (
         <main className="cards-grid">
           {filteredItems.map((item) => (
-            <article key={item.item} className="hunt-card">
+            <article key={item.item} className={`hunt-card tier-card-${item.tier}`}>
               <div className="card-top">
-                <button className="card-title-btn" onClick={() => setModalItem(item)}>
-                  {item.item}
-                </button>
+                <div className="card-title-wrap">
+                  <span className="red-box-dot" title="Rare Drop" />
+                  <button className="card-title-btn" onClick={() => setModalItem(item)}>
+                    {item.item}
+                  </button>
+                </div>
                 <div className="badges">
                   <span className={`badge tier-${item.tier}`}>Tier {item.tier}</span>
                   <span className="badge">{item.category}</span>
@@ -320,13 +386,13 @@ export default function App() {
               {item.quests && item.quests.length > 0 && (
                 <div className="quests-box">
                   <div className="filter-label" style={{ marginBottom: '0.1rem' }}>
-                    Best Quests to Farm
+                    Best Quests
                   </div>
                   {item.quests.map((q, idx) => (
                     <div key={idx} className="quest-item">
-                      <span className="quest-name">
-                        {q.name} ({q.ep}):
-                      </span>{' '}
+                      <span className="quest-pill">
+                        {q.name} · {q.ep}
+                      </span>
                       {q.note}
                     </div>
                   ))}
@@ -354,6 +420,68 @@ export default function App() {
               </div>
             </article>
           ))}
+        </main>
+      ) : (
+        <main className="table-wrap">
+          <table className="hunt-table">
+            <thead>
+              <tr>
+                <th>Item</th>
+                <th>Tier / Type</th>
+                <th>Drop Source &amp; Rate</th>
+                <th>Best Quests</th>
+                <th>Wiki</th>
+              </tr>
+            </thead>
+            <tbody>
+              {filteredItems.map((item) => (
+                <tr key={item.item}>
+                  <td>
+                    <button className="card-title-btn" onClick={() => setModalItem(item)}>
+                      {item.item}
+                    </button>
+                    <div style={{ fontSize: '0.76rem', color: '#94a3b8', marginTop: '0.25rem' }}>
+                      {item.why}
+                    </div>
+                  </td>
+                  <td>
+                    <div className="badges" style={{ justifyContent: 'flex-start' }}>
+                      <span className={`badge tier-${item.tier}`}>Tier {item.tier}</span>
+                      <span className="badge">{item.category}</span>
+                    </div>
+                  </td>
+                  <td>
+                    {item.matchingDrops.map((d, idx) => (
+                      <div key={idx} style={{ marginBottom: '0.35rem' }}>
+                        <strong>{d.enemy}</strong> ({d.ep} · {d.area}){' '}
+                        <span className="drop-rate">{d.rate}</span>
+                      </div>
+                    ))}
+                  </td>
+                  <td>
+                    {(item.quests || []).map((q, idx) => (
+                      <div key={idx} className="quest-item" style={{ marginBottom: '0.25rem' }}>
+                        <span className="quest-pill">{q.name}</span>
+                        {q.note}
+                      </div>
+                    ))}
+                  </td>
+                  <td>
+                    {item.wikiSlug && (
+                      <a
+                        className="wiki-link"
+                        href={`https://wiki.pioneer2.net/w/${item.wikiSlug}`}
+                        target="_blank"
+                        rel="noreferrer"
+                      >
+                        Wiki <ExternalLink size={13} />
+                      </a>
+                    )}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
         </main>
       )}
 
