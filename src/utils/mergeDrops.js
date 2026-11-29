@@ -11,6 +11,14 @@ function normalizeName(name) {
     .trim();
 }
 
+function cleanArea(area, ep) {
+  const trimmed = (area || '').trim();
+  if (!trimmed) return '';
+  if (/^episode\s*[124]$/i.test(trimmed)) return '';
+  if (ep && trimmed.toLowerCase() === ep.toLowerCase()) return '';
+  return trimmed;
+}
+
 function groupSyncedDrops(entries, curatedDrops = []) {
   const grouped = new Map();
   for (const m of entries) {
@@ -25,13 +33,14 @@ function groupSyncedDrops(entries, curatedDrops = []) {
       if (match?.rate) resolvedRate = match.rate;
     }
 
-    const gKey = `${m.difficulty}|${m.enemy}|${m.area}|${resolvedRate || ''}`;
+    const cleanedArea = cleanArea(m.area, m.episode);
+    const gKey = `${m.difficulty}|${m.enemy}|${cleanedArea}|${resolvedRate || ''}`;
     if (!grouped.has(gKey)) {
       grouped.set(gKey, {
         difficulty: m.difficulty,
         sectionIds: [],
         enemy: m.enemy,
-        area: m.area,
+        area: cleanedArea,
         ep: m.episode,
         rate: resolvedRate || 'Rare',
       });
@@ -86,7 +95,7 @@ export function buildHuntCatalog() {
       category: 'Rare Drop',
       tier: 'B',
       classes: ['HU', 'RA', 'FO'],
-      why: 'Synced from Ephinea drop charts.',
+      why: '',
       wikiSlug: encodeURIComponent(displayName.replace(/\s+/g, '_')),
       imageUrl: imageMap[displayName] || null,
       quests: [],
