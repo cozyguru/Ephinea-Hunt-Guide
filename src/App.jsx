@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import {
   Compass,
   ExternalLink,
-  Map,
+  Map as MapIcon,
   Search,
   Sparkles,
   Table2,
@@ -475,7 +475,7 @@ export default function App() {
             className={`mode-tab ${mode === 'quests' ? 'active' : ''}`}
             onClick={() => setMode('quests')}
           >
-            <Map size={15} /> Farm by Quest
+            <MapIcon size={15} /> Farm by Quest
           </button>
           <button
             className={`mode-tab ${mode === 'chart' ? 'active' : ''}`}
