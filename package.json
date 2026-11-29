@@ -7,7 +7,8 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "sync-drops": "node scripts/sync-drops.mjs"
+    "sync-drops": "node scripts/sync-drops.mjs",
+    "sync-images": "node scripts/sync-images.mjs"
   },
   "dependencies": {
     "lucide-react": "^0.511.0",
