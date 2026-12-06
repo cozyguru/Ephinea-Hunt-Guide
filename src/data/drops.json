@@ -2,6 +2,12 @@
   "lastSynced": "2026-11-28T07:09:43.346Z",
   "source": "https://ephinea.pioneer2.net/drop-charts/",
   "totalEntries": 6980,
+  "countsByDifficulty": {
+    "Normal": 0,
+    "Hard": 3220,
+    "Very Hard": 0,
+    "Ultimate": 3760
+  },
   "entries": [
     {
       "difficulty": "Hard",
